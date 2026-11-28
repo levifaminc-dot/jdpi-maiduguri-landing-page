@@ -454,5 +454,13 @@
     "originalBytes": true,
     "sourceSha1": "fe10da89f62f89a498f811723231289e067509e3",
     "sha256": "7f295ec96e4d65534dfa7db518c2d92979bcb04f16d8915e10ef7f9f4694fa52"
+  },
+  {
+    "id": "image-fe9a48c3895223a01b0d02e264f005352bee9b53-1440x1440-jpg",
+    "originalUrl": "https://cdn.sanity.io/images/j2wxo4uh/production/fe9a48c3895223a01b0d02e264f005352bee9b53-1440x1440.jpg",
+    "path": "/assets/sanity/image-fe9a48c3895223a01b0d02e264f005352bee9b53-1440x1440-jpg.jpg",
+    "originalBytes": false,
+    "sourceSha1": "fe9a48c3895223a01b0d02e264f005352bee9b53",
+    "sha256": "d76bc62a3afd93510771c2a497b6889c4366504889be2cc39d797097972f5920"
   }
 ]

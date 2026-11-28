@@ -2677,6 +2677,94 @@
       "sortOrder": 4,
       "summary": null,
       "title": "From Seeds to Sustainability in Michika LGA"
+    },
+    {
+      "_id": "22b1d744-c2b8-487f-9d1c-785793c83b28",
+      "body": [
+        {
+          "_key": "a4899299d491",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "f0660a444887",
+              "_type": "span",
+              "marks": [],
+              "text": "Mary Nuhu lives in Jiddel, Adamawa State. She had an idea for a ram-rearing business, but no savings to start it. In JDPI’s account of her experience, Mary describes the challenge of rebuilding a livelihood in a community affected by conflict."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "27dfefc461be",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "d8b1a7ee964b",
+              "_type": "span",
+              "marks": [],
+              "text": "Through a BMZ-funded multisectoral project implemented with Caritas Germany, JDPI introduced a Savings and Internal Lending Communities (SILC) group in Mary’s community. Members save together, learn about managing money and can borrow from the group to support a business."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "117bdda669b4",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "dab51202b35f",
+              "_type": "span",
+              "marks": [],
+              "text": "After receiving financial education and guidance from SILC facilitators, Mary obtained a group loan and bought a male and a female ram. She began rearing and selling rams. JDPI reports that her income now helps her feed her family, pay her children’s school fees and cover basic needs."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "5db0b876e8ab",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "5361e339216a",
+              "_type": "span",
+              "marks": [],
+              "text": "Mary’s experience shows how local savings groups, practical guidance and access to a loan can help turn a business idea into a livelihood."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "c70316f54abb",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "f7b5dd240b86",
+              "_type": "span",
+              "marks": [],
+              "text": "Source: JDPI Maiduguri Instagram post, 16 April 2025: https://www.instagram.com/p/DIgkZGWICNe/"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "category": "Stories",
+      "image": {
+        "alt": "Mary Nuhu smiles outdoors with rams behind her in Jiddel, Adamawa State.",
+        "assetId": "image-fe9a48c3895223a01b0d02e264f005352bee9b53-1440x1440-jpg",
+        "url": "/assets/sanity/image-fe9a48c3895223a01b0d02e264f005352bee9b53-1440x1440-jpg.jpg"
+      },
+      "publishedAt": "2025-04-16T11:00:00.000Z",
+      "seoDescription": null,
+      "seoTitle": null,
+      "slug": "how-a-savings-group-helped-mary-nuhu-start-a-ram-rearing-business",
+      "sortOrder": 0,
+      "summary": "In Jiddel, Adamawa State, Mary Nuhu used financial training and a savings-group loan to start rearing and selling rams and support her family.",
+      "title": "How a Savings Group Helped Mary Nuhu Start a Ram-Rearing Business"
     }
   ],
   "vacancies": []
