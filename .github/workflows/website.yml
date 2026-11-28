@@ -10,7 +10,7 @@ on:
         type: boolean
         default: true
   schedule:
-    - cron: '15 * * * *'
+    - cron: '3/5 * * * *'
   repository_dispatch:
     types: [sanity-publish]
 permissions:
