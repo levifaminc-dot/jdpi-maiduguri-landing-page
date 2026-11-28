@@ -248,6 +248,14 @@
     "sha256": "989d2b4076935281ab0e8ee058d0373c80ffcf7146e27c72061e40b0e189194f"
   },
   {
+    "id": "image-8f6e7d5605ee2d16ec78f4d202d8dad87bcf65bf-1439x1542-jpg",
+    "originalUrl": "https://cdn.sanity.io/images/j2wxo4uh/production/8f6e7d5605ee2d16ec78f4d202d8dad87bcf65bf-1439x1542.jpg",
+    "path": "/assets/sanity/image-8f6e7d5605ee2d16ec78f4d202d8dad87bcf65bf-1439x1542-jpg.jpg",
+    "originalBytes": false,
+    "sourceSha1": "8f6e7d5605ee2d16ec78f4d202d8dad87bcf65bf",
+    "sha256": "43fa20f0cc4f62e407562326c853255d5f5cfe738d1ffe66afb452e514f7576d"
+  },
+  {
     "id": "image-92d6246bfa229ff9c18c75a965534253791901ce-383x381-jpg",
     "originalUrl": "https://cdn.sanity.io/images/j2wxo4uh/production/92d6246bfa229ff9c18c75a965534253791901ce-383x381.jpg",
     "path": "/assets/sanity/image-92d6246bfa229ff9c18c75a965534253791901ce-383x381-jpg.jpg",

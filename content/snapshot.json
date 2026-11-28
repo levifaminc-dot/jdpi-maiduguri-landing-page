@@ -2765,6 +2765,94 @@
       "sortOrder": 0,
       "summary": "In Jiddel, Adamawa State, Mary Nuhu used financial training and a savings-group loan to start rearing and selling rams and support her family.",
       "title": "How a Savings Group Helped Mary Nuhu Start a Ram-Rearing Business"
+    },
+    {
+      "_id": "64f0b0c8-9d1f-40db-9626-acfd46619a08",
+      "body": [
+        {
+          "_key": "b314273f0798",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "199fe7f915a5",
+              "_type": "span",
+              "marks": [],
+              "text": "Patricia Williams runs a paddy rice business in Michika LGA, Adamawa State. Before joining a Savings and Internal Lending Communities (SILC) group, she could afford to buy one bag of unprocessed rice for resale."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a9d90d9cf033",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "44d65c549776",
+              "_type": "span",
+              "marks": [],
+              "text": "The SILC initiative was introduced through a BMZ-funded multisectoral project implemented by JDPI with Caritas Germany. Members save together and can borrow from the group to support their livelihoods."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "c110ee0ec0f2",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "2c3f6ff96b30",
+              "_type": "span",
+              "marks": [],
+              "text": "Patricia borrowed from her SILC group to buy more paddy rice. After repaying the loan, JDPI reports that she could afford ten bags for her business. The growth helped her provide better for her family."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b5da7c74ba85",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "1cee622a080e",
+              "_type": "span",
+              "marks": [],
+              "text": "Her experience shows how a locally managed savings group can help a small trader expand through access to credit and a culture of saving."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ae708b55e1ae",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "74c946bff2a0",
+              "_type": "span",
+              "marks": [],
+              "text": "Source: JDPI Maiduguri Instagram post, 25 February 2025: https://www.instagram.com/p/DGfkA-joat5/"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "category": "Stories",
+      "image": {
+        "alt": "Patricia Williams stands beside paddy rice laid out to dry in Michika, Adamawa State.",
+        "assetId": "image-8f6e7d5605ee2d16ec78f4d202d8dad87bcf65bf-1439x1542-jpg",
+        "url": "/assets/sanity/image-8f6e7d5605ee2d16ec78f4d202d8dad87bcf65bf-1439x1542-jpg.jpg"
+      },
+      "publishedAt": "2025-02-25T11:00:00.000Z",
+      "seoDescription": null,
+      "seoTitle": null,
+      "slug": "how-patricia-williams-grew-her-rice-business-through-a-savings-group",
+      "sortOrder": 0,
+      "summary": "In Michika, Adamawa State, Patricia Williams grew her paddy rice business from one bag to ten after joining a community savings group and repaying a loan.",
+      "title": "How Patricia Williams Grew Her Rice Business Through a Savings Group"
     }
   ],
   "vacancies": []
