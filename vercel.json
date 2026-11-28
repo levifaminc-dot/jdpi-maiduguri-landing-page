@@ -1,5 +1,17 @@
 {
   "$schema":"https://openapi.vercel.sh/vercel.json",
+  "redirects":[
+    {"source":"/stories/from-seeds-to-sustainability-in-michika","destination":"/stories/beyond-the-rains-reuben-ishayas-year-round-farming/","permanent":true},
+    {"source":"/stories/from-seeds-to-sustainability-in-michika/","destination":"/stories/beyond-the-rains-reuben-ishayas-year-round-farming/","permanent":true},
+    {"source":"/stories/building-bridges-through-community-dialogue","destination":"/stories/transforming-two-bags-to-twenty-amara-autas-groundnut-business/","permanent":true},
+    {"source":"/stories/building-bridges-through-community-dialogue/","destination":"/stories/transforming-two-bags-to-twenty-amara-autas-groundnut-business/","permanent":true},
+    {"source":"/stories/restoring-water-access-in-kudzum-community","destination":"/stories/from-risk-to-dignity-safe-water-in-kilamada/","permanent":true},
+    {"source":"/stories/restoring-water-access-in-kudzum-community/","destination":"/stories/from-risk-to-dignity-safe-water-in-kilamada/","permanent":true},
+    {"source":"/stories/football-friendship-and-a-stronger-community","destination":"/stories/the-day-isa-smiled-again/","permanent":true},
+    {"source":"/stories/football-friendship-and-a-stronger-community/","destination":"/stories/the-day-isa-smiled-again/","permanent":true},
+    {"source":"/stories/how-tom-brown-sessions-are-changing-lives-in-wumu","destination":"/stories/just-in-time-nutrition-support-for-bashir/","permanent":true},
+    {"source":"/stories/how-tom-brown-sessions-are-changing-lives-in-wumu/","destination":"/stories/just-in-time-nutrition-support-for-bashir/","permanent":true}
+  ],
   "headers":[{"source":"/(.*)","headers":[
     {"key":"X-Content-Type-Options","value":"nosniff"},
     {"key":"X-Frame-Options","value":"DENY"},
