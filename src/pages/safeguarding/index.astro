@@ -1,0 +1,75 @@
+---
+import {getContent} from '../../lib/content';
+import Layout from '../../layouts/SiteLayout.astro';
+import '../../styles/safeguarding.css';
+const content=await getContent();
+const safeguardingEmail='safeguarding@jdpimaiduguri.org';
+---
+<Layout content={content} title={`Report a safeguarding concern | ${content.settings.shortName}`} description="Tell JDPI Maiduguri's safeguarding team about a concern, with or without giving your name." pageClass="safeguarding-page">
+  <div class="sg-shell">
+    <nav class="sg-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/contact/">Contact</a><span aria-hidden="true">/</span><span aria-current="page">Safeguarding</span></nav>
+    <header class="sg-intro">
+      <p class="sg-kicker">SAFEGUARDING &amp; PROTECTION</p>
+      <h1>Report a safeguarding concern</h1>
+      <p>If you are worried about someone's safety or conduct connected to JDPI's work, you can tell our safeguarding team here. You may leave your name and contact details blank.</p>
+    </header>
+    <aside class="sg-urgent" aria-labelledby="sg-urgent-heading">
+      <div><h2 id="sg-urgent-heading">Is someone in immediate danger?</h2><p>Seek local emergency help or contact a trusted person who can act now. This web form is not monitored as an emergency service.</p></div>
+      <a href={`mailto:${safeguardingEmail}`}>Email safeguarding directly</a>
+    </aside>
+    <div class="sg-layout">
+      <section class="sg-form-panel" aria-labelledby="sg-form-heading">
+        <div class="sg-panel-heading"><p class="sg-kicker">SEND A REPORT</p><h2 id="sg-form-heading">Tell us what you know</h2><p>Please share only what is needed to explain the concern. It is okay if you do not know every detail.</p></div>
+        <form id="safeguarding-form" aria-describedby="sg-privacy-note">
+          <div class="sg-honeypot" aria-hidden="true"><label for="sg-website">Leave this blank</label><input id="sg-website" name="website" type="text" tabindex="-1" autocomplete="off"/></div>
+          <div class="sg-field"><label for="sg-concern">What is your concern? <span aria-hidden="true">*</span></label><textarea id="sg-concern" name="concern" rows="7" required minlength="20" maxlength="5000" placeholder="Describe what happened or what you are worried about." aria-describedby="sg-concern-help"></textarea><p id="sg-concern-help">You do not need to investigate or prove the concern before reporting it.</p></div>
+          <div class="sg-field"><label for="sg-location">Where and when did it happen? <span class="sg-optional">Optional</span></label><textarea id="sg-location" name="location" rows="2" maxlength="500" placeholder="Location, date or other details you know"></textarea></div>
+          <div class="sg-divider"><h3>Contact details</h3><p>Optional. Leave these blank to report without identifying yourself.</p></div>
+          <div class="sg-field-grid">
+            <div class="sg-field"><label for="sg-name">Your name <span class="sg-optional">Optional</span></label><input id="sg-name" name="name" type="text" autocomplete="name" maxlength="120"/></div>
+            <div class="sg-field"><label for="sg-email">Email address <span class="sg-optional">Optional</span></label><input id="sg-email" name="email" type="email" autocomplete="email" maxlength="254"/></div>
+            <div class="sg-field"><label for="sg-phone">Phone number <span class="sg-optional">Optional</span></label><input id="sg-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"/></div>
+            <div class="sg-field"><label for="sg-contact">May we contact you? <span class="sg-optional">Optional</span></label><select id="sg-contact" name="contactPermission"><option value="unspecified">Select an option</option><option value="yes">Yes, using the details I provided</option><option value="no">No, please do not contact me</option></select></div>
+          </div>
+          <p class="sg-privacy" id="sg-privacy-note">The website sends this report through Vercel and Microsoft 365 to JDPI's safeguarding mailbox; it does not save a copy in the website database. The form does not accept files. If you need to share evidence or prefer another way to report, email <a href={`mailto:${safeguardingEmail}`}>{safeguardingEmail}</a>. On a shared device, someone else may see this page in browser history.</p>
+          <div class="sg-submit-row"><button type="submit">Send safeguarding report</button><p id="sg-status" role="status" aria-live="polite"></p></div>
+        </form>
+      </section>
+      <aside class="sg-aside" aria-labelledby="sg-other-heading">
+        <div><p class="sg-kicker">OTHER WAYS TO REACH US</p><h2 id="sg-other-heading">Choose the way that works for you</h2><p>You do not have to use this form. JDPI's safeguarding address is available for a direct report or a request for help with reporting.</p><a class="sg-email" href={`mailto:${safeguardingEmail}`}>{safeguardingEmail}</a></div>
+        <div class="sg-aside-note"><h3>What happens next?</h3><p>The safeguarding team will review the information you provide. If you leave a safe way to contact you and permit contact, they may ask for more details.</p><p>We cannot send you a reply if you do not leave contact details.</p></div>
+        <a class="sg-exit" href="/">Leave this page</a><p class="sg-history-note">Leaving does not erase this page from browser history.</p>
+      </aside>
+    </div>
+  </div>
+</Layout>
+<script>
+  const form=document.querySelector<HTMLFormElement>('#safeguarding-form');
+  const status=document.querySelector<HTMLElement>('#sg-status');
+  const button=form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  form?.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(!form.reportValidity())return;
+    const contactPermission=form.querySelector<HTMLSelectElement>('#sg-contact')?.value;
+    const email=form.querySelector<HTMLInputElement>('#sg-email')?.value.trim();
+    const phone=form.querySelector<HTMLInputElement>('#sg-phone')?.value.trim();
+    if(contactPermission==='yes'&&!email&&!phone){
+      if(status)status.textContent='Please provide an email address or phone number if you would like us to contact you.';
+      form.querySelector<HTMLInputElement>('#sg-email')?.focus();
+      return;
+    }
+    if(button){button.disabled=true;button.textContent='Sending…';}
+    if(status)status.textContent='Sending your report…';
+    const data=Object.fromEntries(new FormData(form).entries());
+    try{
+      const response=await fetch('/api/safeguarding',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),cache:'no-store'});
+      if(!response.ok)throw new Error('submission failed');
+      form.reset();
+      if(status)status.textContent='Your report was submitted. Thank you for telling us.';
+    }catch{
+      if(status)status.innerHTML='The report could not be sent. Please try again or email <a href="mailto:safeguarding@jdpimaiduguri.org">safeguarding@jdpimaiduguri.org</a> directly.';
+    }finally{
+      if(button){button.disabled=false;button.textContent='Send safeguarding report';}
+    }
+  });
+</script>
