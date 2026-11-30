@@ -1,0 +1,18 @@
+---
+import {getContent} from '../../lib/content';
+import Layout from '../../layouts/SiteLayout.astro';
+import '../../styles/safeguarding.css';
+import '../../styles/complaints.css';
+const content=await getContent();
+---
+<Layout content={content} title={`Feedback privacy | ${content.settings.shortName}`} description="How JDPI handles feedback and complaints sent through this website." pageClass="complaints-page">
+  <article class="sg-shell cp-followup">
+    <nav class="sg-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/complaints/">Feedback and complaints</a><span aria-hidden="true">/</span><span aria-current="page">Privacy</span></nav>
+    <p class="sg-kicker">FEEDBACK PRIVACY</p><h1>How we handle your feedback.</h1>
+    <section><h2>What you share</h2><p>The form asks for a topic and description. Your name, contact details and programme or location are optional. Please do not include confidential case details, names of affected people or sensitive documents.</p></section>
+    <section><h2>Where it goes</h2><p><a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">FormSubmit</a> processes the submission, including its security check, and forwards it to <a href="mailto:complaints@jdpimaiduguri.org">complaints@jdpimaiduguri.org</a>. Your message is not published on this website. FormSubmit says its submission archive retains messages for 30 days; that does not determine how long JDPI keeps email copies. Read <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">FormSubmit’s privacy information</a>.</p></section>
+    <section><h2>Questions or corrections</h2><p>Write to <a href="mailto:complaints@jdpimaiduguri.org">complaints@jdpimaiduguri.org</a> to ask about feedback you submitted or request a correction. JDPI will review your request.</p></section>
+    <section><h2>Confidential concerns</h2><p>For abuse, exploitation, harassment or another safeguarding concern, use the <a href="/safeguarding/">confidential safeguarding form</a> or email <a href="mailto:safeguarding@jdpimaiduguri.org">safeguarding@jdpimaiduguri.org</a>.</p></section>
+    <a class="cp-back" href="/complaints/">Back to feedback and complaints</a>
+  </article>
+</Layout>

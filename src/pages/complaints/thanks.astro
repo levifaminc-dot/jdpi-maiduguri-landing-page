@@ -1,0 +1,16 @@
+---
+import {getContent} from '../../lib/content';
+import Layout from '../../layouts/SiteLayout.astro';
+import '../../styles/safeguarding.css';
+import '../../styles/complaints.css';
+const content=await getContent();
+---
+<Layout content={content} title={`Thank you for your feedback | ${content.settings.shortName}`} description="What happens after sending JDPI feedback." noindex pageClass="complaints-page">
+  <section class="sg-shell cp-followup" aria-labelledby="complaint-thanks-heading">
+    <p class="sg-kicker">THANK YOU</p><h1 id="complaint-thanks-heading">Your feedback matters.</h1>
+    <p>If you completed FormSubmit’s security check, your message has been submitted for forwarding to JDPI’s complaints team.</p>
+    <p>The team will review the issue. If you left contact details and permitted a reply, they may follow up with you.</p>
+    <p>This page is not an inbox delivery receipt. If you did not complete the security check, return to the form to finish sending your feedback.</p>
+    <div class="cp-actions"><a class="cp-back" href="/complaints/">Return to feedback form</a><a class="cp-back" href="/">Back to home</a></div>
+  </section>
+</Layout>

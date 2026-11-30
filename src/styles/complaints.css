@@ -1,0 +1,11 @@
+.complaints-page{background:#f7faf7;color:#163b2b}
+.complaints-page .sg-field textarea#complaint-message{min-height:150px}
+.complaints-page .sg-urgent a{white-space:normal}
+.cp-followup{max-width:900px;min-height:55vh}
+.cp-followup h1{font:700 clamp(2rem,4vw,3rem)/1.15 Montserrat,sans-serif;letter-spacing:-.04em;color:#073b28;margin:0 0 24px}
+.cp-followup h2{font:700 1.25rem/1.4 Montserrat,sans-serif;color:#073b28;margin:0 0 8px}
+.cp-followup p{font-size:1rem;line-height:1.7;color:#455a4d;max-width:780px}
+.cp-followup section{border-top:1px solid #d8e5db;margin-top:25px;padding-top:22px}
+.cp-followup a:not(.cp-back){color:#006d3b;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.cp-back{display:inline-flex;align-items:center;min-height:44px;margin-top:23px;font-weight:700;color:#006d3b;text-decoration:underline;text-underline-offset:3px}
+.cp-actions{display:flex;flex-wrap:wrap;gap:25px}

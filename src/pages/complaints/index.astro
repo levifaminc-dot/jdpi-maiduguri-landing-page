@@ -1,0 +1,64 @@
+---
+import {getContent} from '../../lib/content';
+import Layout from '../../layouts/SiteLayout.astro';
+import complaintsConfig from '../../../config/complaints.json';
+import '../../styles/safeguarding.css';
+import '../../styles/complaints.css';
+const content=await getContent();
+const recipient=complaintsConfig.recipient;
+const confirmationUrl=new URL('/complaints/thanks/',Astro.url.origin).href;
+---
+<Layout content={content} title={`Feedback and complaints | ${content.settings.shortName}`} description="Tell JDPI Maiduguri about a problem with our services or share feedback. You can leave your contact details blank." pageClass="complaints-page">
+  <div class="sg-shell">
+    <nav class="sg-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/contact/">Contact</a><span aria-hidden="true">/</span><span aria-current="page">Feedback and complaints</span></nav>
+    <header class="sg-intro"><p class="sg-kicker">FEEDBACK &amp; COMPLAINTS</p><h1>Tell us what needs attention.</h1><p>Share a concern about a JDPI service, an access barrier or something we could do better. You can submit without giving your name.</p></header>
+    <aside class="sg-urgent" aria-labelledby="complaint-safety-heading"><div><h2 id="complaint-safety-heading">Is this about someone’s safety?</h2><p>For abuse, exploitation, harassment or another safeguarding concern, use our confidential safeguarding route. This complaints form uses an external email service and is not for confidential case details.</p></div><a href="/safeguarding/">Report a safeguarding concern</a></aside>
+    <div class="sg-layout">
+      <section class="sg-form-panel" aria-labelledby="complaint-form-heading">
+        <div class="sg-panel-heading"><p class="sg-kicker">SHARE FEEDBACK</p><h2 id="complaint-form-heading">What happened?</h2><p>Tell us enough to understand the issue. Please leave out names of other people, sensitive personal details and documents.</p></div>
+        <form id="complaints-form" action={`https://formsubmit.co/${recipient}`} method="POST" aria-describedby="complaint-privacy-note">
+          <input type="hidden" name="_subject" value="JDPI website — feedback or complaint"/>
+          <input type="hidden" name="_template" value="table"/>
+          <input type="hidden" name="_next" value={confirmationUrl}/>
+          <input type="hidden" name="source" value="JDPI Maiduguri website complaints form"/>
+          <div class="sg-honeypot" aria-hidden="true"><label for="complaint-website">Leave this blank</label><input id="complaint-website" name="_honey" type="text" tabindex="-1" autocomplete="off"/></div>
+          <div class="sg-field"><label for="complaint-topic">What is your feedback about? <span aria-hidden="true">*</span></label><select id="complaint-topic" name="topic" required><option value="" disabled selected>Select a topic</option><option>Programme or service</option><option>Access or inclusion</option><option>Communication</option><option>Other feedback or complaint</option></select></div>
+          <div class="sg-field"><label for="complaint-message">Describe the issue <span aria-hidden="true">*</span></label><textarea id="complaint-message" name="message" rows="6" required minlength="15" maxlength="4000" placeholder="What happened, and what would you like us to know?" aria-describedby="complaint-message-help"></textarea><p id="complaint-message-help">You do not need to prove the issue. Please do not include confidential case details here.</p></div>
+          <div class="sg-field"><label for="complaint-location">Programme or location <span class="sg-optional">Optional</span></label><input id="complaint-location" name="programme_or_location" type="text" maxlength="200" placeholder="Only if it helps us understand the issue"/></div>
+          <div class="sg-divider"><h3>Contact details</h3><p>Optional. If you leave them blank, we can review your feedback but cannot reply to you.</p></div>
+          <div class="sg-field-grid">
+            <div class="sg-field"><label for="complaint-name">Your name <span class="sg-optional">Optional</span></label><input id="complaint-name" name="name" type="text" autocomplete="name" maxlength="120"/></div>
+            <div class="sg-field"><label for="complaint-email">Email address <span class="sg-optional">Optional</span></label><input id="complaint-email" name="email" type="email" autocomplete="email" maxlength="254"/></div>
+            <div class="sg-field"><label for="complaint-phone">Phone number <span class="sg-optional">Optional</span></label><input id="complaint-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"/></div>
+            <div class="sg-field"><label for="complaint-contact">May we contact you? <span class="sg-optional">Optional</span></label><select id="complaint-contact" name="contact_permission"><option value="unspecified">Select an option</option><option value="yes">Yes, using the details I provided</option><option value="no">No, please do not contact me</option></select></div>
+          </div>
+          <p class="sg-privacy" id="complaint-privacy-note">FormSubmit processes this form and forwards it to <a href={`mailto:${recipient}`}>{recipient}</a>. Its security check may appear after you submit. This form does not accept files. <a href="/complaints/privacy/">How we handle your feedback</a>.</p>
+          <div class="sg-submit-row"><button type="submit">Send feedback</button><p id="complaint-status" role="status" aria-live="polite">You may be asked to complete a security check.</p></div>
+        </form>
+      </section>
+      <aside class="sg-aside" aria-labelledby="complaint-other-heading"><div><p class="sg-kicker">ANOTHER WAY</p><h2 id="complaint-other-heading">Prefer email?</h2><p>You can write directly to the JDPI complaints team. Please use the safeguarding route for sensitive case details.</p><a class="sg-email" href={`mailto:${recipient}`}>{recipient}</a></div><div class="sg-aside-note"><h3>What happens next?</h3><p>The team will review what you share and may ask for more information if you leave a safe way to reach you.</p><p>We cannot reply if you do not provide contact details.</p></div></aside>
+    </div>
+  </div>
+</Layout>
+<script>
+  const form=document.querySelector<HTMLFormElement>('#complaints-form');
+  const button=form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const status=document.querySelector<HTMLElement>('#complaint-status');
+  form?.addEventListener('submit',event=>{
+    const permission=form.querySelector<HTMLSelectElement>('#complaint-contact')?.value;
+    const email=form.querySelector<HTMLInputElement>('#complaint-email')?.value.trim();
+    const phone=form.querySelector<HTMLInputElement>('#complaint-phone')?.value.trim();
+    if(permission==='yes'&&!email&&!phone){
+      event.preventDefault();
+      if(status)status.textContent='Please provide an email address or phone number if you would like us to contact you.';
+      form.querySelector<HTMLInputElement>('#complaint-email')?.focus();
+      return;
+    }
+    if(button){button.disabled=true;button.textContent='Continuing…';}
+    if(status)status.textContent='Continuing to the submission check…';
+  });
+  window.addEventListener('pageshow',()=>{
+    if(button){button.disabled=false;button.textContent='Send feedback';}
+    if(status)status.textContent='You may be asked to complete a security check.';
+  });
+</script>
