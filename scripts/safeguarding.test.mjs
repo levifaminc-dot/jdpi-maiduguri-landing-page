@@ -95,3 +95,34 @@ test('refuses to send from another mailbox even when the integration is enabled'
     }
   }
 });
+
+test('upstream failures stay private while logging only stage and status',async()=>{
+  const names=['SAFEGUARDING_MAIL_ENABLED','SAFEGUARDING_TENANT_ID','SAFEGUARDING_CLIENT_ID','SAFEGUARDING_CLIENT_SECRET','SAFEGUARDING_SENDER'];
+  const previous=Object.fromEntries(names.map(name=>[name,process.env[name]]));
+  const originalFetch=globalThis.fetch;
+  const originalWarn=console.warn;
+  const warnings=[];
+  Object.assign(process.env,{
+    SAFEGUARDING_MAIL_ENABLED:'true',
+    SAFEGUARDING_TENANT_ID:'2b64e4e5-af74-4b92-baab-b3621aef964d',
+    SAFEGUARDING_CLIENT_ID:'e791c5a6-57d4-439f-94da-30d0163ac06f',
+    SAFEGUARDING_CLIENT_SECRET:'test-only',
+    SAFEGUARDING_SENDER:'safeguarding@jdpimaiduguri.org',
+  });
+  globalThis.fetch=async()=>({ok:false,status:401});
+  console.warn=(...args)=>warnings.push(args);
+  try{
+    const res=response();
+    await handler(request(valid),res);
+    assert.equal(res.statusCode,503);
+    assert.deepEqual(warnings,[['Safeguarding mail unavailable','token',401]]);
+    assert.doesNotMatch(JSON.stringify({response:res.body,warnings}),/A clear safeguarding concern|test-only/);
+  }finally{
+    globalThis.fetch=originalFetch;
+    console.warn=originalWarn;
+    for(const name of names){
+      if(previous[name]===undefined)delete process.env[name];
+      else process.env[name]=previous[name];
+    }
+  }
+});

@@ -69,6 +69,8 @@ export default async function handler(req,res){
     'Permission to contact:',report.contactPermission,
   ].join('\n');
 
+  let deliveryStage='token';
+  let upstreamStatus=0;
   try{
     const tokenResponse=await fetch(`https://login.microsoftonline.com/${tenant}/oauth2/v2.0/token`,{
       method:'POST',
@@ -76,19 +78,24 @@ export default async function handler(req,res){
       body:new URLSearchParams({client_id:clientId,client_secret:clientSecret,scope:'https://graph.microsoft.com/.default',grant_type:'client_credentials'}),
       signal:AbortSignal.timeout(8000),
     });
+    upstreamStatus=tokenResponse.status;
     if(!tokenResponse.ok)throw new Error('mail token unavailable');
     const token=await tokenResponse.json();
     if(typeof token.access_token!=='string')throw new Error('mail token unavailable');
+    deliveryStage='graph';
+    upstreamStatus=0;
     const mailResponse=await fetch(`https://graph.microsoft.com/v1.0/users/${encodeURIComponent(sender)}/sendMail`,{
       method:'POST',
       headers:{Authorization:`Bearer ${token.access_token}`,'Content-Type':'application/json'},
       body:JSON.stringify({message:{subject:'Confidential safeguarding report — JDPI website',body:{contentType:'Text',content:body},toRecipients:[{emailAddress:{address:RECIPIENT}}]},saveToSentItems:false}),
       signal:AbortSignal.timeout(8000),
     });
+    upstreamStatus=mailResponse.status;
     if(mailResponse.status!==202)throw new Error('mail not accepted');
     return reply(res,200,{ok:true});
   }catch{
-    // Case details and service credentials must not enter function logs or client errors.
+    // Only log the upstream stage/status. Never log case details, tokens, secrets or provider bodies.
+    console.warn('Safeguarding mail unavailable',deliveryStage,upstreamStatus);
     return reply(res,503,{error:'reporting_unavailable'});
   }
 }
