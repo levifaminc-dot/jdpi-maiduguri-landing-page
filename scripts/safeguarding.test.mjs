@@ -46,9 +46,9 @@ test('sends only to the safeguarding mailbox when the restricted service is read
   Object.assign(process.env,{
     SAFEGUARDING_MAIL_ENABLED:'true',
     SAFEGUARDING_TENANT_ID:'2b64e4e5-af74-4b92-baab-b3621aef964d',
-    SAFEGUARDING_CLIENT_ID:'80ceea92-5a36-4e3e-a73b-51742b72ce35',
+    SAFEGUARDING_CLIENT_ID:'e791c5a6-57d4-439f-94da-30d0163ac06f',
     SAFEGUARDING_CLIENT_SECRET:'test-only',
-    SAFEGUARDING_SENDER:'reports@example.org',
+    SAFEGUARDING_SENDER:'safeguarding@jdpimaiduguri.org',
   });
   globalThis.fetch=async(url,options)=>{
     calls.push({url,options});
@@ -59,6 +59,7 @@ test('sends only to the safeguarding mailbox when the restricted service is read
     await handler(request(valid),res);
     assert.equal(res.statusCode,200);
     assert.equal(calls.length,2);
+    assert.match(calls[1].url,/\/users\/safeguarding%40jdpimaiduguri\.org\/sendMail$/);
     const mail=JSON.parse(calls[1].options.body);
     assert.deepEqual(mail.message.toRecipients,[{emailAddress:{address:'safeguarding@jdpimaiduguri.org'}}]);
     assert.equal(mail.saveToSentItems,false);
@@ -66,6 +67,28 @@ test('sends only to the safeguarding mailbox when the restricted service is read
     assert.equal(res.headers['Cache-Control'],'no-store, max-age=0');
   }finally{
     globalThis.fetch=originalFetch;
+    for(const name of names){
+      if(previous[name]===undefined)delete process.env[name];
+      else process.env[name]=previous[name];
+    }
+  }
+});
+
+test('refuses to send from another mailbox even when the integration is enabled',async()=>{
+  const names=['SAFEGUARDING_MAIL_ENABLED','SAFEGUARDING_TENANT_ID','SAFEGUARDING_CLIENT_ID','SAFEGUARDING_CLIENT_SECRET','SAFEGUARDING_SENDER'];
+  const previous=Object.fromEntries(names.map(name=>[name,process.env[name]]));
+  Object.assign(process.env,{
+    SAFEGUARDING_MAIL_ENABLED:'true',
+    SAFEGUARDING_TENANT_ID:'2b64e4e5-af74-4b92-baab-b3621aef964d',
+    SAFEGUARDING_CLIENT_ID:'e791c5a6-57d4-439f-94da-30d0163ac06f',
+    SAFEGUARDING_CLIENT_SECRET:'test-only',
+    SAFEGUARDING_SENDER:'another@example.org',
+  });
+  try{
+    const res=response();
+    await handler(request(valid),res);
+    assert.equal(res.statusCode,503);
+  }finally{
     for(const name of names){
       if(previous[name]===undefined)delete process.env[name];
       else process.env[name]=previous[name];

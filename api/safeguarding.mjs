@@ -53,7 +53,7 @@ export default async function handler(req,res){
 
   const {SAFEGUARDING_TENANT_ID:tenant,SAFEGUARDING_CLIENT_ID:clientId,SAFEGUARDING_CLIENT_SECRET:clientSecret,SAFEGUARDING_SENDER:sender,SAFEGUARDING_MAIL_ENABLED:enabled}=process.env;
   if(enabled!=='true'||!tenant||!clientId||!clientSecret||!sender)return reply(res,503,{error:'reporting_unavailable'});
-  if(!/^[a-f0-9-]{36}$/i.test(tenant)||!/^[a-f0-9-]{36}$/i.test(clientId)||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(sender))return reply(res,503,{error:'reporting_unavailable'});
+  if(!/^[a-f0-9-]{36}$/i.test(tenant)||!/^[a-f0-9-]{36}$/i.test(clientId)||sender.toLowerCase()!==RECIPIENT)return reply(res,503,{error:'reporting_unavailable'});
 
   const body=[
     'Confidential safeguarding report submitted through the JDPI website',
